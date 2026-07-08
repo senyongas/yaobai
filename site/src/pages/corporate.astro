@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+---
+
+<Base title="For Corporate — Yaobai Cement Karamoja">
+  <Header active="corporate" />
+  <main>
+    <section class="hero">
+      <div class="inner">
+        <h1>For Corporate</h1>
+        <p>
+          Learn about Yaobai Cement Karamoja — our Buikwe factory, our people,
+          and our commitment to building Uganda with quality cement.
+        </p>
+        <a class="btn btn-git" href="#contact">Get in Touch</a>
+      </div>
+      <img src="/images/factory.jpg" alt="Yaobai Cement Karamoja Buikwe factory sign at dusk" />
+    </section>
+  </main>
+</Base>
+
+<style>
+  .hero {
+    background: var(--navy);
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+  }
+  .inner { padding: clamp(48px, 7vw, 110px) clamp(32px, 7vw, 120px); }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(36px, 4.5vw, 58px);
+    margin: 0 0 18px;
+    line-height: 1.05;
+  }
+  p {
+    font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 1.6;
+    color: #E4EAF6;
+    max-width: 480px;
+    margin: 0 0 32px;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    object-fit: cover;
+  }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+  }
+</style>

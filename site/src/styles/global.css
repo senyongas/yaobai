@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Rubik+Dirt&family=Caveat:wght@500;600;700&display=swap');
+
+:root {
+  /* Palette — roles from yaobai-design-system.html, values sampled from Yaobai Website.pdf */
+  --navy: #293D7B;          /* brand navy: nav bar, headings, hero + article bands */
+  --navy-hero: #293D7B;     /* full-bleed hero backgrounds */
+  --navy-deep: #293D7B;     /* "wall cracking" band */
+  --sky: #42AFE5;           /* tool cards, stage panel, tip numbers, Get in Touch */
+  --sky-soft: #5FBCE9;      /* card hover / lighter variant */
+  --get-in-touch: #42AFE5;  /* "Get in Touch" button */
+  --grey-bg: #E6E7E8;       /* sub-bar + footer light-grey band */
+  --grey-line: #C9C9C9;
+  --ink: #2B2B2B;           /* body text on light backgrounds */
+  --muted: #6E6E6E;
+  --white: #FFFFFF;
+
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-chalk: 'Rubik Dirt', system-ui;   /* distressed article headline */
+  --font-hand: 'Caveat', cursive;          /* mascot quick-tip handwriting */
+
+  --radius-card: 0px;       /* cards are square */
+  --radius-btn: 2px;
+  --radius-pill: 999px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 13px 26px;
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+.btn {
+  transition: background-color .2s ease, color .2s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-git { background: var(--get-in-touch); color: #fff; border-radius: 4px; }
+.btn-send {
+  background: #808285;
+  color: #fff;
+  letter-spacing: .06em;
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+.btn-outline { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-git:hover { background: var(--sky-soft); }
+  .btn-send:hover { background: #6c6e71; }
+  .btn-outline:hover { background: var(--navy); color: #fff; }
+}
+
+/* Scroll reveals — elements fade/rise in once as they enter the viewport.
+   The .reveal class is inert until JS confirms IntersectionObserver support,
+   so content is never hidden if JS fails. */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity .55s cubic-bezier(.22, 1, .36, 1),
+    transform .55s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js-reveal .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js-reveal .reveal { transform: none; }
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

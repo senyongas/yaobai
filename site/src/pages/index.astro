@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+
+const segments = [
+  { href: '/home-builder', label: 'For Home Builder' },
+  { href: '/business', label: 'For Business' },
+  { href: '/corporate', label: 'For Corporate' },
+];
+
+const photos = [
+  { src: '/images/house-construction.jpg', alt: 'Home under construction built with Yaobai Cement blocks' },
+  { src: '/images/cement-bags.jpg', alt: 'Stacked bags of Yaobai CEM II cement in a warehouse' },
+  { src: '/images/factory.jpg', alt: 'Yaobai Cement Karamoja Buikwe factory sign at dusk' },
+];
+---
+
+<Base title="Yaobai Cement Karamoja">
+  <main class="landing">
+    <div class="top">
+      <button class="lang" type="button">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.2" />
+          <path d="M2.8 12h18.4M12 2.8c2.6 2.4 3.9 5.6 3.9 9.2s-1.3 6.8-3.9 9.2c-2.6-2.4-3.9-5.6-3.9-9.2s1.3-6.8 3.9-9.2Z" />
+        </svg>
+        English
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <path d="M5 9l7 7 7-7" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="hero">
+      <img class="logo" src="/images/logo-stacked-white.png" alt="Yaobai Cement Karamoja" />
+    </div>
+
+    <nav class="segments" aria-label="Choose your audience">
+      {segments.map((s, i) => (
+        <>
+          {i > 0 && <span class="div" aria-hidden="true"></span>}
+          <a href={s.href}>{s.label}</a>
+        </>
+      ))}
+    </nav>
+
+    <div class="strip">
+      {photos.map((p, i) => (
+        <figure class="ph reveal" style={`--reveal-delay: ${i * 70}ms`}>
+          <img src={p.src} alt={p.alt} loading="lazy" />
+        </figure>
+      ))}
+    </div>
+
+    <div class="tail"></div>
+  </main>
+</Base>
+
+<style>
+  .landing { background: var(--navy); }
+  .top {
+    display: flex;
+    justify-content: flex-end;
+    padding: 22px 40px 0;
+  }
+  .lang {
+    background: none;
+    border: none;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+  .hero {
+    display: flex;
+    justify-content: center;
+    padding: clamp(48px, 9vw, 130px) 24px clamp(40px, 7vw, 100px);
+  }
+  .logo { width: clamp(240px, 30vw, 440px); }
+  .segments {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(24px, 4.5vw, 64px);
+    padding: 0 24px clamp(36px, 4.5vw, 64px);
+    flex-wrap: wrap;
+  }
+  .segments a {
+    position: relative;
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(17px, 1.6vw, 22px);
+    padding: 4px 0;
+    transition: color .2s ease;
+  }
+  .segments a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--sky);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s cubic-bezier(.22, 1, .36, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .segments a:hover { color: var(--sky); }
+    .segments a:hover::after { transform: scaleX(1); }
+  }
+  .div { width: 2px; height: 22px; background: var(--sky); opacity: .85; }
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .ph {
+    margin: 0;
+    overflow: hidden;
+  }
+  .strip img {
+    width: 100%;
+    height: clamp(220px, 26vw, 380px);
+    object-fit: cover;
+    transition: transform .45s cubic-bezier(.25, 1, .5, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ph:hover img { transform: scale(1.04); }
+  }
+  .tail { height: clamp(120px, 22vw, 320px); }
+
+  @media (max-width: 700px) {
+    .strip { grid-template-columns: 1fr; }
+    .strip img { height: 220px; }
+    .tail { height: 80px; }
+  }
+</style>

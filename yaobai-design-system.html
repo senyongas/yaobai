@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Yaobai Cement Karamoja — Design System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root{
+  /* Palette taken only from the PDF + logo — no invented accents */
+  --navy: #204182;          /* brand navy, sampled from logo */
+  --navy-hero: #34406E;     /* the slightly muted navy of the hero backgrounds in the PDF */
+  --navy-deep: #16305E;     /* darker navy for the "wall cracking" band */
+  --sky: #5B93C7;           /* the light-blue tool cards */
+  --sky-soft: #6BA0D0;      /* card hover / lighter variant */
+  --get-in-touch: #4E7BC0;  /* the muted blue "Get in Touch" button */
+  --grey-bg: #E6E6E6;       /* footer light-grey band */
+  --grey-line: #C9C9C9;
+  --ink: #2B2B2B;           /* dark body text */
+  --muted: #6E6E6E;
+  --white: #FFFFFF;
+
+  --font-display: 'Poppins', sans-serif;   /* heavy headings, matches PDF weight */
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-card: 0px;       /* PDF cards are square */
+  --radius-btn: 2px;        /* buttons have a very slight radius */
+  --radius-pill: 999px;     /* search bar */
+}
+
+*{box-sizing:border-box;}
+body{margin:0;background:#F4F4F4;color:var(--ink);font-family:var(--font-body);line-height:1.5;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+section{padding:60px 0;}
+section + section{border-top:1px solid #E0E0E0;}
+
+.eyebrow{font-family:var(--font-body);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--get-in-touch);margin:0 0 8px;}
+.sec-title{font-family:var(--font-display);font-weight:800;font-size:32px;margin:0 0 14px;color:var(--navy);letter-spacing:-.01em;}
+.lede{font-size:15.5px;color:var(--muted);max-width:660px;margin:0 0 36px;}
+code{font-family:var(--font-mono);font-size:.9em;background:#EEE;padding:1px 5px;border-radius:3px;}
+
+/* ---------- COVER ---------- */
+.cover{background:var(--navy-hero);color:var(--white);padding:88px 0 72px;}
+.cover .kick{font-family:var(--font-body);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:#B9C6E4;}
+.cover h1{font-family:var(--font-display);font-weight:800;font-style:italic;font-size:clamp(38px,6vw,60px);line-height:1.02;margin:16px 0 18px;}
+.cover p{font-size:16px;color:#CFD9EE;max-width:560px;}
+.cover .meta{display:flex;gap:40px;margin-top:44px;flex-wrap:wrap;}
+.cover .meta strong{display:block;font-size:13px;color:#fff;margin-bottom:4px;font-weight:600;}
+.cover .meta span{font-family:var(--font-mono);font-size:12px;color:#A9B8DA;}
+
+/* ---------- COLOR ---------- */
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.sw{background:#fff;border:1px solid #E4E4E4;border-radius:4px;overflow:hidden;}
+.sw .fill{height:88px;}
+.sw .b{padding:12px 14px;}
+.sw .n{font-weight:600;font-size:13px;color:var(--navy);}
+.sw .h{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:2px;}
+.sw .u{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.45;}
+
+/* ---------- TYPE ---------- */
+.trow{display:flex;align-items:baseline;gap:26px;padding:20px 0;border-bottom:1px solid #E4E4E4;}
+.trow:first-of-type{border-top:1px solid #E4E4E4;}
+.tlab{width:200px;flex:none;}
+.tlab .r{font-family:var(--font-mono);font-size:11px;color:var(--get-in-touch);text-transform:uppercase;letter-spacing:.05em;}
+.tlab .f{font-size:12.5px;color:var(--muted);margin-top:3px;}
+.d-hero{font-family:var(--font-display);font-weight:800;font-style:italic;font-size:38px;color:var(--navy);}
+.d-h2{font-family:var(--font-display);font-weight:800;font-size:28px;color:var(--navy);}
+.d-h3{font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--navy);}
+.d-body{font-family:var(--font-body);font-size:16px;color:var(--ink);}
+.d-mono{font-family:var(--font-mono);font-weight:600;font-size:16px;color:var(--navy);}
+
+/* ---------- BUTTONS ---------- */
+.brow{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;}
+.bblk{display:flex;flex-direction:column;gap:8px;}
+.btn{font-family:var(--font-body);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:12px 24px;border:none;border-radius:var(--radius-btn);cursor:pointer;}
+.btn-git{background:var(--get-in-touch);color:#fff;}
+.btn-send{background:#4A4A4A;color:#fff;letter-spacing:.06em;}
+.btn-outline{background:transparent;color:var(--navy);border:2px solid var(--navy);}
+.btag{font-family:var(--font-mono);font-size:11px;color:var(--muted);}
+.plus{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--sky);border:none;font-size:26px;font-weight:400;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12);}
+
+/* ---------- CARDS (square, sky blue — exactly as PDF) ---------- */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.tcard{background:var(--sky);color:#fff;padding:24px 22px 22px;border-radius:var(--radius-card);display:flex;flex-direction:column;min-height:230px;}
+.tcard .ic{width:44px;height:44px;border:2px solid rgba(255,255,255,.85);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:13px;margin-bottom:18px;}
+.tcard h4{font-family:var(--font-display);font-weight:700;font-size:17px;margin:0 0 8px;}
+.tcard p{font-size:12.5px;color:#EAF1F9;margin:0 0 auto;line-height:1.5;}
+.tcard .plus{align-self:flex-start;margin-top:18px;}
+
+/* Stage list card (the blue "Home Building Stages" panel) */
+.stage{background:var(--sky);color:#fff;border-radius:var(--radius-card);padding:26px 24px;max-width:360px;}
+.stage h4{font-family:var(--font-display);font-weight:800;font-size:20px;margin:0 0 16px;}
+.stage li{list-style:none;display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.22);font-size:14px;}
+.stage li:last-child{border-bottom:none;}
+.stage li .chev{margin-left:auto;opacity:.8;}
+.stage ul{margin:0;padding:0;}
+
+/* Tip cards (white, numbered blue circle) */
+.tips{display:flex;gap:18px;flex-wrap:wrap;}
+.tip{background:#fff;border-radius:6px;padding:22px 18px 18px;width:220px;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.tip .num{position:absolute;top:-14px;left:18px;width:28px;height:28px;border-radius:50%;background:var(--sky);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;}
+.tip p{font-size:13.5px;color:var(--ink);margin:8px 0 0;line-height:1.45;}
+
+/* ---------- MOCK NAV / HERO ---------- */
+.mock{border:1px solid #DADADA;border-radius:6px;overflow:hidden;}
+.mock-navbar{background:var(--navy);display:flex;align-items:center;gap:30px;padding:14px 22px;color:#fff;font-size:13px;}
+.mock-navbar .brand{font-family:var(--font-display);font-weight:800;font-style:italic;font-size:15px;margin-right:8px;display:flex;align-items:center;gap:8px;}
+.mock-navbar .tri{width:15px;height:15px;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);}
+.mock-navbar .seg{display:flex;gap:18px;align-items:center;font-weight:500;}
+.mock-navbar .div{width:1px;height:14px;background:rgba(255,255,255,.4);}
+.mock-navbar .lang{margin-left:auto;font-size:12px;color:#C9D3EA;}
+.mock-subbar{background:#E9E9E9;padding:12px 22px;display:flex;align-items:center;gap:24px;}
+.mock-subbar .menu{color:var(--navy);font-weight:600;font-size:13px;display:flex;gap:22px;}
+.mock-subbar .git{margin-left:auto;background:var(--get-in-touch);color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:8px 16px;border-radius:2px;}
+.mock-search{background:#fff;border-radius:var(--radius-pill);padding:9px 18px;color:#9A9A9A;font-size:12.5px;margin:14px 22px 0;max-width:340px;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+.mock-band{background:var(--navy-deep);color:#fff;padding:30px 22px;}
+.mock-band h3{font-family:var(--font-display);font-weight:800;font-style:italic;font-size:26px;margin:0 0 4px;}
+.mock-band .sub{color:var(--sky-soft);font-style:italic;font-weight:600;font-size:14px;}
+
+/* ---------- SPACING ---------- */
+.sp{display:flex;align-items:center;gap:16px;padding:8px 0;}
+.sp .nm{width:44px;font-family:var(--font-mono);font-size:12px;color:var(--muted);}
+.sp .bar{height:14px;background:var(--sky);}
+.sp .vl{font-family:var(--font-mono);font-size:12px;color:var(--navy);}
+
+@media(max-width:900px){
+  .swatches{grid-template-columns:repeat(2,1fr);}
+  .cards{grid-template-columns:1fr 1fr;}
+  .trow{flex-direction:column;gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="wrap">
+    <div class="kick">Design System · v2 · matched to PDF</div>
+    <h1>Yaobai Cement Karamoja</h1>
+    <p>A blue-only visual language taken directly from the supplied mockups — square cards, sky-blue tools, navy structure. Nothing added that isn't in the reference.</p>
+    <div class="meta">
+      <div><strong>Primary</strong><span>Navy #204182</span></div>
+      <div><strong>Accent</strong><span>Sky blue #5B93C7</span></div>
+      <div><strong>Card corners</strong><span>Square (0px)</span></div>
+      <div><strong>Segments</strong><span>Home Builder · Business · Corporate</span></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Color</p>
+    <h2 class="sec-title">A blue system, nothing else</h2>
+    <p class="lede">Every colour here is pulled from the logo and the PDF pages. There is no orange or secondary accent — navy carries structure, sky blue carries the tools and interactive pieces, grey carries the footer, and white carries the content areas.</p>
+    <div class="swatches">
+      <div class="sw"><div class="fill" style="background:var(--navy)"></div><div class="b"><div class="n">Yaobai Navy</div><div class="h">#204182</div><div class="u">Logo, main nav bar, headings.</div></div></div>
+      <div class="sw"><div class="fill" style="background:var(--navy-hero)"></div><div class="b"><div class="n">Hero Navy</div><div class="h">#34406E</div><div class="u">Full-bleed hero backgrounds (landing page).</div></div></div>
+      <div class="sw"><div class="fill" style="background:var(--navy-deep)"></div><div class="b"><div class="n">Deep Navy</div><div class="h">#16305E</div><div class="u">"Why your wall is cracking" band.</div></div></div>
+      <div class="sw"><div class="fill" style="background:var(--sky)"></div><div class="b"><div class="n">Sky Blue</div><div class="h">#5B93C7</div><div class="u">Tool cards, stage panel, tip numbers.</div></div></div>
+      <div class="sw"><div class="fill" style="background:var(--get-in-touch)"></div><div class="b"><div class="n">Action Blue</div><div class="h">#4E7BC0</div><div class="u">"Get in Touch" button only.</div></div></div>
+      <div class="sw"><div class="fill" style="background:var(--grey-bg)"></div><div class="b"><div class="n">Footer Grey</div><div class="h">#E6E6E6</div><div class="u">Newsletter / footer band.</div></div></div>
+      <div class="sw"><div class="fill" style="background:var(--ink)"></div><div class="b"><div class="n">Ink</div><div class="h">#2B2B2B</div><div class="u">Body copy on light backgrounds.</div></div></div>
+      <div class="sw"><div class="fill" style="background:var(--white);border-bottom:1px solid #eee"></div><div class="b"><div class="n">White</div><div class="h">#FFFFFF</div><div class="u">Content areas, search bar, tip cards.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Type</p>
+    <h2 class="sec-title">Heavy italic headings, clean body</h2>
+    <p class="lede">The headings in the PDF ("start planning your home", "Why your wall is cracking") and the logo wordmark share a heavy, slightly italic display weight — Poppins ExtraBold Italic is the closest system match. Body and instructional copy stay in a clean, upright sans. Numbers use a mono face so costs and quantities read as precise.<br><span style="font-size:13px;">Note: the exact display face used in the mockup can be swapped in later if you have the brand font file — the roles and weights stay the same.</span></p>
+    <div class="trow"><div class="tlab"><div class="r">Display / hero</div><div class="f">Poppins 800 Italic</div></div><div class="d-hero">start planning your home</div></div>
+    <div class="trow"><div class="tlab"><div class="r">Section heading</div><div class="f">Poppins 800</div></div><div class="d-h2">Home Building Stages</div></div>
+    <div class="trow"><div class="tlab"><div class="r">Card / sub heading</div><div class="f">Poppins 700</div></div><div class="d-h3">Cost Calculator</div></div>
+    <div class="trow"><div class="tlab"><div class="r">Body</div><div class="f">Inter 400 / 500</div></div><div class="d-body">Wet your blockwork before you plaster, especially in the dry season.</div></div>
+    <div class="trow"><div class="tlab"><div class="r">Data / numeric</div><div class="f">JetBrains Mono 600</div></div><div class="d-mono">50kg bag · UGX 32,500</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Buttons & controls</p>
+    <h2 class="sec-title">Straight edges, as drawn</h2>
+    <p class="lede">Buttons are rectangular with a barely-there radius, exactly as in the PDF. Only two round shapes exist in the system: the "+" tool button and the search bar pill.</p>
+    <div class="brow">
+      <div class="bblk"><button class="btn btn-git">Get in Touch</button><span class="btag">action blue</span></div>
+      <div class="bblk"><button class="btn btn-send">Send</button><span class="btag">newsletter — dark grey</span></div>
+      <div class="bblk"><button class="btn btn-outline">View Products</button><span class="btag">navy outline</span></div>
+      <div class="bblk"><button class="plus">+</button><span class="btag">tool card expand</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Components</p>
+    <h2 class="sec-title">Tool cards — square, sky blue</h2>
+    <p class="lede">The calculator/tool cards are solid sky-blue rectangles with a white outlined icon, a heading, short copy, and a white circular "+" at the bottom-left — matching the four-card row on the Home Builder page.</p>
+    <div class="cards">
+      <div class="tcard"><div class="ic">%</div><h4>Cost Calculator</h4><p>Every home builder wants to build their dream home without going over budget. Estimate spend before you start.</p><button class="plus">+</button></div>
+      <div class="tcard"><div class="ic">m²</div><h4>Material Selector</h4><p>Select the right products during the initial stages of construction — foundation, blockwork, or plaster.</p><button class="plus">+</button></div>
+      <div class="tcard"><div class="ic">◎</div><h4>Store Finder</h4><p>Find the right store where you can get all the valuable information and stock you need nearby.</p><button class="plus">+</button></div>
+      <div class="tcard"><div class="ic">%</div><h4>Mortgage Calculator</h4><p>Taking a home loan is a common way to finance building. See how much it actually costs.</p><button class="plus">+</button></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Components</p>
+    <h2 class="sec-title">Stage panel & tip cards</h2>
+    <p class="lede">The "Home Building Stages" panel is a sky-blue list sitting over the hero image with row dividers and chevrons. The mascot quick-tips are white cards, each pinned with a numbered sky-blue circle.</p>
+    <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start;">
+      <div class="stage">
+        <h4>Home Building Stages</h4>
+        <ul>
+          <li>Plans, Permits &amp; Approvals <span class="chev">›</span></li>
+          <li>Choosing Land <span class="chev">›</span></li>
+          <li>Financing &amp; Budgets <span class="chev">›</span></li>
+          <li>Selecting Team <span class="chev">›</span></li>
+          <li>Selecting Material <span class="chev">›</span></li>
+          <li>Supervising Work <span class="chev">›</span></li>
+          <li>Phased Building <span class="chev">›</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="tips" style="margin-top:18px;">
+          <div class="tip"><div class="num">1</div><p>Wet your blockwork before you plaster, especially in the dry season.</p></div>
+          <div class="tip"><div class="num">2</div><p>Don't plaster over a wall that's still "fresh".</p></div>
+          <div class="tip"><div class="num">3</div><p>Apply in thin, even coats — not one thick layer.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Navigation & hero</p>
+    <h2 class="sec-title">Two-bar nav, exactly as laid out</h2>
+    <p class="lede">Top navy bar holds the logo, the three audience segments split by thin vertical dividers, and the language switch. The light-grey sub-bar below holds the guide/products/tools menu, the pill search, and the "Get in Touch" button on the right.</p>
+    <div class="mock">
+      <div class="mock-navbar">
+        <div class="brand"><span class="tri"></span> Yaobai Cement</div>
+        <div class="seg"><span>For Home Builder</span><span class="div"></span><span>For Business</span><span class="div"></span><span>For Corporate</span></div>
+        <span class="lang">⊕ English ▾</span>
+      </div>
+      <div class="mock-subbar">
+        <div class="menu"><span>Home Building Guide ▾</span><span>Our Products ▾</span><span>Useful Tools ▾</span></div>
+        <span class="git">Get in Touch</span>
+      </div>
+      <div class="mock-search">🔍  Search Here</div>
+      <div style="height:14px"></div>
+      <div class="mock-band">
+        <h3>Why your wall is cracking</h3>
+        <div class="sub">(and it's not the cement's fault)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Spacing</p>
+    <h2 class="sec-title">4px base scale</h2>
+    <div class="sp"><span class="nm">xs</span><span class="bar" style="width:8px"></span><span class="vl">4px — icon gaps</span></div>
+    <div class="sp"><span class="nm">sm</span><span class="bar" style="width:16px"></span><span class="vl">8px — inline elements</span></div>
+    <div class="sp"><span class="nm">md</span><span class="bar" style="width:32px"></span><span class="vl">16px — card padding</span></div>
+    <div class="sp"><span class="nm">lg</span><span class="bar" style="width:48px"></span><span class="vl">24px — component gaps</span></div>
+    <div class="sp"><span class="nm">xl</span><span class="bar" style="width:64px"></span><span class="vl">32px — page gutters</span></div>
+    <div class="sp"><span class="nm">2xl</span><span class="bar" style="width:120px"></span><span class="vl">60px — section rhythm</span></div>
+  </div>
+</section>
+
+</body>
+</html>
