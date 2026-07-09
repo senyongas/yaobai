@@ -30,7 +30,8 @@ const photos = [
     </div>
 
     <div class="hero">
-      <img class="logo" src="/images/logo-stacked-white.png" alt="Yaobai Cement Karamoja" />
+      <img class="logo" src="/images/logo-white.svg" alt="Yaobai Cement Karamoja" />
+      <p class="welcome">Tukwaniriza!</p>
     </div>
 
     <nav class="segments" aria-label="Choose your audience">
@@ -74,10 +75,20 @@ const photos = [
   }
   .hero {
     display: flex;
-    justify-content: center;
-    padding: clamp(48px, 9vw, 130px) 24px clamp(40px, 7vw, 100px);
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(44px, 8vw, 118px) 24px clamp(36px, 6vw, 90px);
   }
-  .logo { width: clamp(240px, 30vw, 440px); }
+  .logo { width: clamp(200px, 23vw, 420px); }
+  .welcome {
+    font-family: var(--font-display);
+    font-weight: 200;
+    font-size: clamp(52px, 9.5vw, 150px);
+    line-height: 1.1;
+    color: var(--sky);
+    margin: clamp(16px, 3vw, 44px) 0 0;
+    letter-spacing: .01em;
+  }
   .segments {
     display: flex;
     justify-content: center;
@@ -116,6 +127,7 @@ const photos = [
   .strip {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
   }
   .ph {
     margin: 0;

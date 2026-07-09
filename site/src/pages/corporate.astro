@@ -1,56 +1,207 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
+
+const stats = [
+  {
+    label: '$300 Million',
+    text: 'Invested in our Buikwe factory — modern kilns, quality labs and a growing production line.',
+    icon: 'factory',
+  },
+  {
+    label: 'Partnerships',
+    text: 'Working with government, distributors and communities to build Uganda together.',
+    icon: 'leaf',
+  },
+  {
+    label: '1,000+ Jobs',
+    text: 'Created directly and through our network of transporters, stores and site teams.',
+    icon: 'handshake',
+  },
+  {
+    label: '50 Billion',
+    text: 'Shillings of local materials, services and supplies bought in Uganda every year.',
+    icon: 'bag',
+  },
+];
+
+const vmg = [
+  {
+    title: 'Our Vision',
+    tone: 'light',
+    text: 'To be the cement that builds East Africa — trusted by every home builder, contractor and engineer who opens one of our bags.',
+  },
+  {
+    title: 'Our Mission',
+    tone: 'strong',
+    text: 'To produce consistent, affordable, quality cement in Uganda, for Uganda — and to back it with the knowledge and tools builders need to use it well.',
+  },
+  {
+    title: 'Our Goals',
+    tone: 'light',
+    text: 'Grow local production, deepen our distribution to every district, keep quality certified and constant, and invest in the communities where we work.',
+  },
+];
 ---
 
 <Base title="For Corporate — Yaobai Cement Karamoja">
-  <Header active="corporate" />
+  <Header active="corporate" minimal />
+
   <main>
-    <section class="hero">
-      <div class="inner">
-        <h1>For Corporate</h1>
-        <p>
-          Learn about Yaobai Cement Karamoja — our Buikwe factory, our people,
-          and our commitment to building Uganda with quality cement.
-        </p>
-        <a class="btn btn-git" href="#contact">Get in Touch</a>
+    <section class="stats">
+      <div class="wrap statgrid">
+        {stats.map((s, i) => (
+          <div class="stat reveal" style={`--reveal-delay: ${i * 60}ms`}>
+            {s.icon === 'factory' && (
+              <svg viewBox="0 0 64 64" fill="none" stroke="var(--navy)" stroke-width="2.4" aria-hidden="true">
+                <path d="M6 54V24l14 9v-9l14 9v-9l14 9V14h10v40H6Z" fill="#D9EFF9" stroke-linejoin="round" />
+                <path d="M14 44h6m6 0h6m6 0h6M48 6v8" />
+              </svg>
+            )}
+            {s.icon === 'leaf' && (
+              <svg viewBox="0 0 64 64" fill="none" stroke="var(--navy)" stroke-width="2.4" aria-hidden="true">
+                <path d="M32 34c0-10 8-16 20-16 0 12-6 20-16 20-1.5 0-3-.3-4-1Z" fill="#D9EFF9" />
+                <path d="M32 34c0-7-6-12-15-12 0 9 4.5 15 12 15M32 34v10" />
+                <path d="M12 52c6-5 12-7 20-7s14 2 20 7" stroke-linecap="round" />
+              </svg>
+            )}
+            {s.icon === 'handshake' && (
+              <svg viewBox="0 0 64 64" fill="none" stroke="var(--navy)" stroke-width="2.4" aria-hidden="true">
+                <path d="M8 26 20 16l12 4 12-4 12 10" stroke-linejoin="round" />
+                <path d="m20 30 8 8c2 2 5 2 7 0l9-9" fill="#D9EFF9" stroke-linejoin="round" />
+                <path d="m14 32 10 10m26-10L40 42" stroke-linecap="round" />
+              </svg>
+            )}
+            {s.icon === 'bag' && (
+              <svg viewBox="0 0 64 64" fill="none" stroke="var(--navy)" stroke-width="2.4" aria-hidden="true">
+                <rect x="14" y="18" width="36" height="34" rx="2" fill="#D9EFF9" />
+                <path d="M14 26h36M22 18v-6h20v6" />
+                <path d="M26 36h12m-6-6v12" stroke-linecap="round" />
+              </svg>
+            )}
+            <h3>{s.label}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
       </div>
-      <img src="/images/factory.jpg" alt="Yaobai Cement Karamoja Buikwe factory sign at dusk" />
+    </section>
+
+    <section class="story">
+      <div class="text">
+        <h2 class="reveal">Our Story</h2>
+        <p class="reveal" style="--reveal-delay: 80ms">
+          Yaobai Cement Karamoja was born from a simple observation: Uganda is
+          building faster than ever, and builders deserve cement they can trust
+          at a price they can plan around. From our factory in Buikwe District
+          we mill, bag and dispatch cement across the country — supporting home
+          builders with practical guidance through Planned Inginiya, supplying
+          hardware stores in every region, and partnering with contractors on
+          projects from family homes to public works. We are proudly Ugandan,
+          and we measure our success in the walls, floors and futures our
+          customers build.
+        </p>
+      </div>
+      <img src="/images/factory.jpg" alt="Yaobai Cement Karamoja Buikwe factory entrance at dusk" loading="lazy" />
+    </section>
+
+    <section class="vmg">
+      <div class="wrap cols">
+        {vmg.map((v, i) => (
+          <div class:list={['panel', v.tone, 'reveal']} style={`--reveal-delay: ${i * 70}ms`}>
+            <h2>{v.title}</h2>
+            <p>{v.text}</p>
+          </div>
+        ))}
+      </div>
     </section>
   </main>
 </Base>
 
 <style>
-  .hero {
-    background: var(--navy);
-    color: #fff;
+  .stats { background: #fff; padding: clamp(44px, 5vw, 80px) 0; }
+  .statgrid {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    align-items: center;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(24px, 3vw, 56px);
+    text-align: center;
   }
-  .inner { padding: clamp(48px, 7vw, 110px) clamp(32px, 7vw, 120px); }
-  h1 {
+  .stat svg { width: 74px; height: 74px; margin: 0 auto 16px; display: block; }
+  .stat h3 {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(36px, 4.5vw, 58px);
-    margin: 0 0 18px;
-    line-height: 1.05;
+    font-size: 19px;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin: 0 0 10px;
   }
-  p {
-    font-family: var(--font-display);
-    font-size: 17px;
+  .stat p {
+    font-size: 12.5px;
     line-height: 1.6;
-    color: #E4EAF6;
-    max-width: 480px;
-    margin: 0 0 32px;
+    color: var(--muted);
+    margin: 0;
+    max-width: 240px;
+    margin-inline: auto;
   }
-  img {
+
+  .story {
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    align-items: center;
+  }
+  .story .text { padding: clamp(40px, 5vw, 88px) clamp(32px, 6vw, 110px); }
+  .story h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(38px, 4vw, 60px);
+    color: var(--sky);
+    margin: 0 0 22px;
+  }
+  .story p {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: #E4EAF6;
+    margin: 0;
+    max-width: 520px;
+  }
+  .story img {
     width: 100%;
     height: 100%;
-    min-height: 340px;
+    min-height: 320px;
     object-fit: cover;
   }
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; }
+
+  .vmg { background: #fff; padding: clamp(48px, 5vw, 88px) 0 clamp(64px, 7vw, 120px); }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .panel {
+    padding: clamp(32px, 3.5vw, 60px) clamp(24px, 2.6vw, 44px) clamp(40px, 4vw, 72px);
+    text-align: center;
+  }
+  .panel.light { background: #BDCCE4; }
+  .panel.strong { background: #73B2E8; }
+  .panel h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 2.6vw, 40px);
+    color: var(--navy);
+    margin: 0 0 26px;
+  }
+  .panel p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #223056;
+    margin: 0;
+    text-align: left;
+  }
+
+  @media (max-width: 980px) {
+    .statgrid { grid-template-columns: repeat(2, 1fr); }
+    .story { grid-template-columns: 1fr; }
+    .cols { grid-template-columns: 1fr; }
   }
 </style>
